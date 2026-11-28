@@ -97,6 +97,9 @@ export const CalendarWidget = ({
     tag: "MATHANK",
   };
 
+  // Compact mode for mobile widget sizes (<160px); desktop (168px) stays unchanged
+  const isCompact = size < 160;
+
   return (
     <div
       style={{
@@ -104,7 +107,8 @@ export const CalendarWidget = ({
         height: size,
         fontFamily: SF_FONT,
       }}
-      className={`relative select-none rounded-[26px] overflow-hidden p-3.5 flex flex-col justify-between transition-shadow duration-300 group
+      className={`relative select-none overflow-hidden flex flex-col justify-between transition-shadow duration-300 group
+        ${isCompact ? "rounded-[20px] p-2.5" : "rounded-[26px] p-3.5"}
         bg-gradient-to-br from-[#1e1e22]/90 via-[#141417]/92 to-[#0c0c0e]/95
         backdrop-blur-2xl
         border border-white/[0.14]
@@ -129,22 +133,22 @@ export const CalendarWidget = ({
           >
             {/* Header: Weekday + Switcher */}
             <div className="flex items-center justify-between">
-              <span className="text-[#ff453a] font-bold text-[12px] tracking-wider uppercase drop-shadow-[0_1px_2px_rgba(255,69,58,0.25)]">
+              <span className={`text-[#ff453a] font-bold tracking-wider uppercase truncate drop-shadow-[0_1px_2px_rgba(255,69,58,0.25)] ${isCompact ? "text-[10px]" : "text-[12px]"}`}>
                 {todayWeekdayLong}
               </span>
               <button
                 type="button"
                 onClick={toggleView}
                 title="Switch to Month Calendar View"
-                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-white/10 text-white/70 hover:text-white"
+                className="opacity-70 md:opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-white/10 text-white/70 hover:text-white"
               >
-                <CalendarIcon className="w-3.5 h-3.5" />
+                <CalendarIcon className={isCompact ? "w-3 h-3" : "w-3.5 h-3.5"} />
               </button>
             </div>
 
             {/* Big Date Number */}
             <div className="my-auto py-0.5">
-              <div className="text-[48px] sm:text-[50px] font-semibold text-white tracking-[-0.03em] leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]">
+              <div className={`font-semibold text-white tracking-[-0.03em] leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)] ${isCompact ? "text-[34px]" : "text-[48px] sm:text-[50px]"}`}>
                 {todayDate}
               </div>
             </div>
@@ -152,20 +156,20 @@ export const CalendarWidget = ({
             {/* Up Next Event Tile */}
             <div
               onClick={toggleView}
-              className="cursor-pointer bg-white/[0.06] hover:bg-white/[0.09] transition-colors border border-white/10 rounded-[14px] p-2 flex items-center gap-2"
+              className={`cursor-pointer bg-white/[0.06] hover:bg-white/[0.09] transition-colors border border-white/10 flex items-center ${isCompact ? "rounded-[10px] px-2 py-1.5 gap-1.5" : "rounded-[14px] p-2 gap-2"}`}
             >
               <div
-                className="w-1 h-7 rounded-full shrink-0"
+                className={`w-1 rounded-full shrink-0 ${isCompact ? "h-6" : "h-7"}`}
                 style={{ backgroundColor: upcomingEvent.color }}
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold text-white/95 truncate leading-tight">
+                <p className={`font-semibold text-white/95 truncate leading-tight ${isCompact ? "text-[10px]" : "text-[11px]"}`}>
                   {upcomingEvent.title}
                 </p>
-                <p className="text-[10px] text-white/50 leading-tight mt-0.5 flex items-center gap-1">
-                  <span>{upcomingEvent.time}</span>
-                  <span>•</span>
-                  <span className="text-[#0a84ff] font-medium">{upcomingEvent.tag}</span>
+                <p className={`text-white/50 leading-tight mt-0.5 flex items-center gap-1 truncate ${isCompact ? "text-[9px]" : "text-[10px]"}`}>
+                  <span className="shrink-0">{upcomingEvent.time}</span>
+                  <span className="shrink-0">•</span>
+                  <span className="text-[#0a84ff] font-medium truncate">{upcomingEvent.tag}</span>
                 </p>
               </div>
             </div>
@@ -241,15 +245,15 @@ export const CalendarWidget = ({
                 return (
                   <div
                     key={idx}
-                    className="h-5 flex items-center justify-center relative"
+                    className={`${isCompact ? "h-4" : "h-5"} flex items-center justify-center relative`}
                   >
                     {isToday ? (
-                      <span className="w-4.5 h-4.5 rounded-full bg-[#ff453a] text-white font-bold flex items-center justify-center text-[9.5px] shadow-[0_1px_4px_rgba(255,69,58,0.5)]">
+                      <span className={`${isCompact ? "w-3.5 h-3.5 text-[8.5px]" : "w-4.5 h-4.5 text-[9.5px]"} rounded-full bg-[#ff453a] text-white font-bold flex items-center justify-center shadow-[0_1px_4px_rgba(255,69,58,0.5)]`}>
                         {item.day}
                       </span>
                     ) : (
                       <span
-                        className={`text-[9.5px] ${
+                        className={`${isCompact ? "text-[8.5px]" : "text-[9.5px]"} ${
                           isCurrentMonth
                             ? "text-white/90 font-medium"
                             : "text-white/20 font-normal"
