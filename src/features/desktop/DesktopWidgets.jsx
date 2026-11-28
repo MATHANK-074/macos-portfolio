@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { AnalogClockWidget } from "./MacClock";
 import { CalendarWidget } from "./CalendarWidget";
@@ -35,6 +35,22 @@ const ResetButton = ({ onClick }) => (
 export const DesktopWidgets = ({ isAnyWindowOpen = false, onOpenCalendar }) => {
   const clockControls = useAnimation();
   const calControls = useAnimation();
+  const [widgetSize, setWidgetSize] = useState(() => {
+    if (typeof window === "undefined") return 168;
+    if (window.innerWidth < 400) return 132;
+    if (window.innerWidth < 768) return 148;
+    return 168;
+  });
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth < 400) setWidgetSize(132);
+      else if (window.innerWidth < 768) setWidgetSize(148);
+      else setWidgetSize(168);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const resetPositions = () => {
     clockControls.start({ x: 0, y: 0, transition: RESET_SPRING });
@@ -62,7 +78,7 @@ export const DesktopWidgets = ({ isAnyWindowOpen = false, onOpenCalendar }) => {
         {...dragProps}
         className="group/widget relative cursor-grab active:cursor-grabbing"
       >
-        <AnalogClockWidget size={168} label="ERODE" />
+        <AnalogClockWidget size={widgetSize} label="ERODE" />
         <ResetButton onClick={resetPositions} />
       </motion.div>
 
@@ -74,7 +90,7 @@ export const DesktopWidgets = ({ isAnyWindowOpen = false, onOpenCalendar }) => {
         className="group/widget relative cursor-grab active:cursor-grabbing"
         title="Double-click to open Calendar app"
       >
-        <CalendarWidget size={168} initialView="day" />
+        <CalendarWidget size={widgetSize} initialView="day" />
         <ResetButton onClick={resetPositions} />
       </motion.div>
     </div>

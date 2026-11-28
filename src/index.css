@@ -150,6 +150,15 @@ select {
   50% { height: 20px; opacity: 1; }
 }
 
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
 .music-visualizer-bar {
   height: 6px;
   animation: music-equalizer 700ms ease-in-out infinite;

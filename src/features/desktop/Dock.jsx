@@ -432,25 +432,21 @@ const Dock = ({
   return (
     <nav
       aria-label="Dock"
-      className="absolute bottom-2 left-1/2 z-50 -translate-x-1/2 max-md:max-w-[calc(100vw-12px)] sm:bottom-3"
+      className="absolute bottom-2 left-1/2 z-50 -translate-x-1/2 max-md:max-w-[calc(100vw-16px)] sm:bottom-3"
     >
       {/* Hidden SVG filter definitions (Liquid Glass refraction) */}
       <LiquidGlassSVG />
 
       <div className="relative">
         {/* Shelf — fixed height; icons float upward out of it */}
-        <Glass height={shelfH} radius={shelfR} glassStrength={glassStrength} className="hidden md:block" />
+        <Glass height={shelfH} radius={shelfR} glassStrength={glassStrength} />
 
         <div
           onPointerMove={(e) => e.pointerType === "mouse" && mouseX.set(e.clientX)}
           onPointerLeave={() => mouseX.set(Infinity)}
-          className="relative flex items-end gap-[5px] max-md:overflow-x-auto"
+          className="relative flex items-end gap-[5px] max-md:overflow-x-auto max-md:no-scrollbar"
           style={{ height: shelfH, paddingInline: PAD + 2, paddingBottom: PAD - 5 }}
         >
-          {/* Mobile glass (inside scrollable row) */}
-          <div className="md:hidden absolute inset-0 -z-10">
-            <Glass height={shelfH} radius={shelfR} glassStrength={glassStrength} />
-          </div>
 
           {groups.map((group, gi) => (
             <React.Fragment key={gi}>

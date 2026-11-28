@@ -180,7 +180,7 @@ const Navbar = ({
           <button
             type="button"
             onClick={() => setAboutModalOpen(true)}
-            className={`${barButton} max-w-[130px] truncate text-left font-semibold sm:max-w-none`}
+            className={`${barButton} max-w-[104px] min-[375px]:max-w-[130px] truncate text-left font-semibold sm:max-w-none`}
           >
             MATHANKUMAR K
           </button>

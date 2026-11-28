@@ -317,7 +317,7 @@ const App = () => {
         initial={{ opacity: 0, scale: 1.03 }}
         animate={!booting ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.03 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full h-screen relative bg-zinc-950 overflow-hidden select-none font-[-apple-system,BlinkMacSystemFont,sans-serif]"
+        className="w-full h-[100dvh] md:h-screen relative bg-zinc-950 overflow-hidden select-none font-[-apple-system,BlinkMacSystemFont,sans-serif]"
       >
       {/* Background Wallpaper */}
       <Wallpaper currentWallpaper={currentWallpaper} />

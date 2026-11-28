@@ -375,7 +375,7 @@ const MacWindow = ({
         onAnimationComplete={() => {
           if (isMinimized) setIsMinimizedHidden(true);
         }}
-        className={`flex h-full w-full flex-col overflow-hidden ${isFullscreen ? "rounded-none" : "rounded-[18px]"}`}
+        className={`flex h-full w-full flex-col overflow-hidden ${isFullscreen ? "rounded-none" : "rounded-[14px] md:rounded-[18px]"}`}
         style={surfaceStyle}
       >
         {/* Title bar */}
