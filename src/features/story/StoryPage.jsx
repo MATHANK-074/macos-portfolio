@@ -604,7 +604,8 @@ export default function StoryPage({ onClose, onOpenWindow }) {
             <section id="story-hero" className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-end pb-20 pt-16">
               <HeroSpotlight />
               <h1 className="text-[clamp(3.5rem,13vw,10rem)] font-bold leading-[0.92] tracking-[-0.035em]">
-                {nameWord("MATHANKUMAR", 0.1)}
+                {nameWord("MATHAN", 0.1)}
+                {nameWord("KUMAR", 0.22)}
               </h1>
 
               <motion.div
