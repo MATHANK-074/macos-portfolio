@@ -604,7 +604,7 @@ export default function StoryPage({ onClose, onOpenWindow }) {
             <section id="story-hero" className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-end pb-20 pt-16">
               <HeroSpotlight />
               <h1 className="text-[clamp(3.5rem,13vw,10rem)] font-bold leading-[0.92] tracking-[-0.035em]">
-                {nameWord("MATHANK", 0.1)}
+                {nameWord("MATHANKUMAR", 0.1)}
               </h1>
 
               <motion.div
@@ -614,7 +614,7 @@ export default function StoryPage({ onClose, onOpenWindow }) {
                 className="mt-10 max-w-[52ch]"
               >
                 <p className="text-xl md:text-2xl leading-snug">
-                  I’m MATHANK, a pre-final year Artificial Intelligence &amp; Data Science student building AI-powered
+                  I’m MATHANKUMAR, a pre-final year Artificial Intelligence &amp; Data Science student building AI-powered
                   applications and modern full-stack systems.
                 </p>
                 <p className="mt-5 text-[var(--sp-slate)]">
