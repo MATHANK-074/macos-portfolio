@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { APP_CONFIG } from "../../config/appConfig.js";
 
 /**
  * macOS Tahoe (26) style notification banner.
@@ -134,7 +135,7 @@ const Notification = ({ onOpenProjects }) => {
             <div className="min-w-0 flex-1 pt-px">
               <div className="flex items-baseline justify-between gap-2">
                 <h4 className="truncate text-[12px] font-semibold leading-[15px] tracking-[-0.08px] md:text-[13px] md:leading-[16px]">
-                  {notice?.title || "Welcome to MATHAN_OS_V2.o!"}
+                  {notice?.title || `Welcome to ${APP_CONFIG.terminalName}!`}
                 </h4>
                 <span className="shrink-0 text-[10px] leading-[15px] text-white/55 md:text-[11px] md:leading-[16px]">
                   now

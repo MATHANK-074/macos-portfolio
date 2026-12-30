@@ -71,6 +71,7 @@ const DesktopIcons = ({ WindowState, setWindowState, setActiveWindow, onOpenStor
         <button
           key={item.id}
           type="button"
+          data-tour-target={item.id === "myjourney" ? "my-journey" : item.id}
           onClick={() => openApp(item.id)}
           aria-label={item.label}
           className="group flex w-[76px] cursor-pointer flex-col items-center gap-1.5 rounded-[12px] p-1 text-center focus-visible:outline-none sm:w-[84px]"

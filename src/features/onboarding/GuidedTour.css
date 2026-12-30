@@ -1,0 +1,37 @@
+.guided-tour-handwriting {
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+}
+
+.guided-tour-pill {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 9999px;
+  color: #ffffff;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.guided-tour-pill:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+.guided-tour-pill:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.guided-tour-target-ring {
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guided-tour-pill,
+  .guided-tour-target-ring {
+    transition: none;
+  }
+}

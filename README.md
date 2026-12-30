@@ -1,4 +1,4 @@
-# MATHAN_OS_V2.o — Developer Portfolio
+# MATHAN_OS_V3.0 — Developer Portfolio
 
 An interactive, browser-based macOS-style desktop portfolio built by **MATHAN (MATHANKUMAR K)** — Aspiring AI Engineer & MERN Stack Developer, Pre-Final Year Artificial Intelligence & Data Science student at Kongu Engineering College, Erode.
 
@@ -99,7 +99,7 @@ An interactive, browser-based macOS-style desktop portfolio built by **MATHAN (M
 Copy `.env.example` to `.env.local` for local configuration. The contact form uses
 EmailJS only when all three `VITE_EMAILJS_*` values are set; otherwise, it opens a
 prefilled email draft. `VITE_DEVTO_USERNAME` optionally selects the DEV Community
-account used by the blog window. Vite embeds `VITE_*` values in the client bundle,
+account used byeunite embeds `VITE_*` values in the client bundle,
 so do not put private credentials in them. Set any desired values in your hosting
 provider's build environment before deploying.
 

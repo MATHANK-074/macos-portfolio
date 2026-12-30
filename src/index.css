@@ -163,3 +163,41 @@ select {
   height: 6px;
   animation: music-equalizer 700ms ease-in-out infinite;
 }
+
+/* Scoped editorial light theme for Recruiter Hub (matches My Journey tokens) */
+.recruiter-hub {
+  --rh-bg: #EDEFF2;
+  --rh-ink: #12161D;
+  --rh-slate: #5B6573;
+  --rh-rule: rgba(18, 22, 29, 0.14);
+  --rh-blue: #2B3EF2;
+  background: var(--rh-bg);
+  color: var(--rh-ink);
+  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  container-type: inline-size;
+}
+
+.recruiter-hub ::selection {
+  background: var(--rh-blue);
+  color: #ffffff;
+}
+
+.recruiter-hub .rh-serif {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+.recruiter-hub .rh-link {
+  background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat;
+  transition: color 0.2s ease, background-size 0.25s ease;
+}
+
+.recruiter-hub .rh-link:hover {
+  color: var(--rh-blue);
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recruiter-hub .rh-link {
+    transition: none;
+  }
+}

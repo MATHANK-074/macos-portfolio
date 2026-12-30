@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { APP_CONFIG } from "../../config/appConfig.js";
 
 const BootScreen = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
@@ -59,7 +60,7 @@ const BootScreen = ({ onComplete }) => {
               MATHAN_OS
             </p>
             <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", marginTop: 6, fontWeight: 300 }}>
-              Developer Portfolio
+              Developer Portfolio · {APP_CONFIG.displayVersion}
             </p>
           </motion.div>
 

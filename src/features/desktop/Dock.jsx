@@ -3,7 +3,7 @@ import {
   motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FolderOpen, Gamepad2, Search, Sparkles } from "lucide-react";
+import { FolderOpen, Search, Sparkles } from "lucide-react";
 
 /* ─────────────────── TUNABLE CONSTANTS ─────────────────── */
 const RANGE               = 105;    // px of cursor influence radius (smooth & precise)
@@ -251,7 +251,7 @@ function DockItem({ item, mouseX, base, magnify, activeWindow, reduce }) {
   const ref = useRef(null);
   const controls = useAnimationControls();
   const [pressed, setPressed] = useState(false);
-  const { id, label, image, Icon, CustomIcon, color, action, running, bounce, gradient } = item;
+  const { id, label, image, Icon, CustomIcon, color, action, running, bounce, gradient, fullBleed } = item;
 
   /* ── Cosine magnification ── */
   const distance = useTransform(mouseX, (x) => {
@@ -298,6 +298,7 @@ function DockItem({ item, mouseX, base, magnify, activeWindow, reduce }) {
       <motion.button
         ref={ref}
         type="button"
+        data-tour-target={id}
         aria-label={label}
         disabled={!action}
         onClick={click}
@@ -316,9 +317,16 @@ function DockItem({ item, mouseX, base, magnify, activeWindow, reduce }) {
           action ? "cursor-pointer active:brightness-75" : "cursor-default"
         }`}
       >
-        {/* Content: image, custom SVG, or lucide icon — 80% of icon box */}
+        {/* Content: image, custom SVG, or lucide icon — 80% of icon box (or 100% for fullBleed) */}
         {image ? (
-          <img src={image} alt="" draggable="false" className="relative z-10 h-[80%] w-[80%] select-none object-contain drop-shadow" />
+          <img
+            src={image}
+            alt={label}
+            draggable="false"
+            className={`relative z-10 select-none object-contain drop-shadow ${
+              fullBleed ? "h-full w-full" : "h-[80%] w-[80%]"
+            }`}
+          />
         ) : item.CustomIcon ? (
           <item.CustomIcon size={base} />
         ) : (
@@ -390,40 +398,80 @@ const Dock = ({
   const link = (id, label, image, color, url) => ({ id, label, image, color, action: () => window.open(url, "_blank", "noopener,noreferrer") });
 
   const groups = [
-    [{
-      id: "search", label: t("search"), Icon: Search,
-      gradient: "linear-gradient(135deg,#98a3b1,#67717f)",
-      action: () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true })),
-    }],
+    // Group 1 — Navigation
     [
-      win("github", t("github"), "/doc-icons/github.svg", "#171717"),
       {
-        id: "music",
-        label: t("music"),
-        image: "/doc-icons/apple-music.svg",
-        gradient: "linear-gradient(135deg, #fc677e 0%, #fa243c 50%, #c90724 100%)",
-        color: "#fa233b",
-        action: () => openWindow("music"),
-        running: WindowState.music || WindowState.spotify,
+        id: "search",
+        label: t("search"),
+        Icon: Search,
+        gradient: "linear-gradient(135deg,#98a3b1,#67717f)",
+        action: () =>
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true })),
+      },
+    ],
+    // Group 2 — Recruiter Essentials
+    [
+      {
+        id: "recruiter-hub",
+        label: t("recruiterHub") || "Recruiter Hub",
+        image: "/icons/recruiter-hub.png",
+        color: "transparent",
+        fullBleed: true,
+        action: () => openWindow("recruiter-hub"),
+        running: WindowState["recruiter-hub"],
         bounce: true,
       },
-      win("note", t("notes"), "/doc-icons/note.svg", "#f4c542"),
       win("resume", t("resume"), "/doc-icons/pdf.svg", "#df292f"),
-      win("cli", t("terminal"), "/doc-icons/cli.svg", "#282b32"),
-      link("linkedin", "LinkedIn", "/doc-icons/linkedin.svg", "#0a66c2", "https://www.linkedin.com/in/mathankumar-k-438834348/"),
-      win("calendar", t("calendar") || "Calendar", "/doc-icons/calendar.svg", "#FF3B30"),
+      {
+        id: "finder",
+        label: "Finder",
+        Icon: FolderOpen,
+        color: "#31a9f3",
+        action: () => openWindow("finder"),
+        running: WindowState.finder,
+        bounce: true,
+      },
+      win("achievements", t("achievements"), "/doc-icons/achievements.svg", "#f57c0f"),
     ],
+    // Group 3 — Professional Profiles
     [
-      { id: "story", label: "My Journey", image: "/images/my-journey.svg", color: "#5B34E8", action: onOpenStory, running: isStoryOpen, bounce: true },
-      win("ai", t("askAi"), "/doc-icons/harshit-ai.svg", "#6D28D9"),
+      win("github", t("github"), "/doc-icons/github.svg", "#171717"),
+      link(
+        "linkedin",
+        "LinkedIn",
+        "/doc-icons/linkedin.svg",
+        "#0a66c2",
+        "https://www.linkedin.com/in/mathankumar-k-438834348/"
+      ),
       win("stats", t("stats"), "/doc-icons/github-stats.svg", "#10141a"),
+    ],
+    // Group 4 — Developer Tools and Utilities
+    [
+      win("note", t("notes"), "/doc-icons/note.svg", "#f4c542"),
+      win("cli", t("terminal"), "/doc-icons/cli.svg", "#282b32"),
+      {
+        id: "story",
+        label: "My Journey",
+        image: "/images/my-journey.svg",
+        color: "#5B34E8",
+        action: onOpenStory,
+        running: isStoryOpen,
+        bounce: true,
+      },
+      win("ai", t("askAi"), "/doc-icons/harshit-ai.svg", "#6D28D9"),
+      win("calendar", t("calendar") || "Calendar", "/doc-icons/calendar.svg", "#FF3B30"),
       win("contact", t("contact"), "/doc-icons/mail.svg", "#168de2"),
       win("blog", t("blog"), "/doc-icons/blog.svg", "#f7f7fa"),
-      win("achievements", t("achievements"), "/doc-icons/achievements.svg", "#f57c0f"),
-      { id: "finder", label: `Finder · ${t("soon")}`, Icon: FolderOpen, color: "#31a9f3" },
-      { id: "game", label: `Mini Game · ${t("soon")}`, Icon: Gamepad2, color: "#ed6280" },
     ],
-    [{ id: "trash", label: "Trash", CustomIcon: MacTrashIcon, gradient: "linear-gradient(145deg,#d8dde5 0%,#c2c8d2 40%,#b0b8c4 100%)" }],
+    // Group 5 — System
+    [
+      {
+        id: "trash",
+        label: "Trash",
+        CustomIcon: MacTrashIcon,
+        gradient: "linear-gradient(145deg,#d8dde5 0%,#c2c8d2 40%,#b0b8c4 100%)",
+      },
+    ],
   ];
 
   const shelfH = base + PAD * 2 + 6;       // icon height + padding top/bottom + dot row
@@ -454,12 +502,12 @@ const Dock = ({
               {gi > 0 && (
                 <span
                   aria-hidden="true"
-                  className="mx-[4px] shrink-0 self-end"
+                  className="mx-[3px] shrink-0 self-end"
                   style={{
                     width: "1px",
-                    height: base * 0.72,
-                    marginBottom: 7,
-                    background: "linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.45) 30%, rgba(255,255,255,0.45) 70%, rgba(255,255,255,0.0) 100%)",
+                    height: Math.round(base * 0.66),
+                    marginBottom: 8,
+                    background: "linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.42) 30%, rgba(255,255,255,0.42) 70%, rgba(255,255,255,0.0) 100%)",
                   }}
                 />
               )}

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock } from "lucide-react";
+import { CATEGORY_MAP, calendarEvents, getUpcomingEvents } from "../../data/calendarEvents.js";
 
 const SF_FONT =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, Arial, sans-serif';
@@ -89,13 +90,25 @@ export const CalendarWidget = ({
     setView((v) => (v === "day" ? "month" : "day"));
   };
 
-  // MATHANK schedule event preview
-  const upcomingEvent = {
-    title: "AI Project Development",
-    time: "7:30 PM",
-    color: "#0a84ff", // Apple System Blue
-    tag: "MATHANK",
-  };
+  // Next upcoming event from centralized calendar data
+  const nextEvent = useMemo(
+    () => getUpcomingEvents(calendarEvents, currentDate, 1)[0] || null,
+    [currentDate]
+  );
+
+  const upcomingEvent = nextEvent
+    ? {
+        title: nextEvent.title,
+        time: nextEvent.displayTime,
+        color: CATEGORY_MAP[nextEvent.category]?.color || "#0a84ff",
+        tag: CATEGORY_MAP[nextEvent.category]?.label || "Scheduled",
+      }
+    : {
+        title: "No upcoming events",
+        time: "Schedule clear",
+        color: "#8e8e93",
+        tag: "Calendar",
+      };
 
   // Compact mode for mobile widget sizes (<160px); desktop (168px) stays unchanged
   const isCompact = size < 160;

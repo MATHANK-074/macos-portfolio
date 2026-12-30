@@ -17,16 +17,18 @@ import {
 } from "./StoryMotion";
 import { ScrollBand, ProcessScroll, Tuner } from "./StorySections";
 import ProjectShelf from "./ProjectShelf";
+import { projects as portfolioProjects } from "../../data/projects.js";
+import { codingStats } from "../../data/codingStats.js";
+import { developerProfile } from "../../data/developerProfile.js";
+import { socialLinks } from "../../data/socialLinks.js";
 import {
-  SiReact, SiNextdotjs, SiGreensock, SiFramer, SiTypescript, SiJavascript,
-  SiTailwindcss, SiNodedotjs, SiExpress, SiRedis, SiSocketdotio,
-  SiJsonwebtokens, SiPostman, SiMongodb, SiMongoose, SiGooglegemini,
-  SiCplusplus, SiGit, SiGithub, SiGithubactions,
+  SiReact, SiGreensock, SiFramer, SiJavascript,
+  SiTailwindcss, SiNodedotjs, SiExpress,
+  SiMongodb, SiCplusplus, SiGit, SiGithub,
 } from "react-icons/si";
 
-const GITHUB_USER = "MATHANK-074";
-const GITHUB_BASE = `https://github.com/${GITHUB_USER}`;
-const EMAIL = "mathankumark.28aid@gmail.com";
+const GITHUB_BASE = socialLinks.github;
+const EMAIL = socialLinks.email;
 const EASE = [0.16, 1, 0.3, 1];
 const FOOTER_WORDMARK_WIDTH = 1200;
 const FOOTER_WORDMARK_HEIGHT = 300;
@@ -121,8 +123,6 @@ const SKILL_CATEGORIES = [
   { id: "core", label: "Core CS" },
 ];
 
-const repo = (name) => ({ name, url: `${GITHUB_BASE}/${name}` });
-
 const SKILL_ICONS = {
   "Python & Java": [{ Icon: SiJavascript, label: "Python / Java", color: "#3572A5" }],
   "React.js": [{ Icon: SiReact, label: "React", color: "#149ECA" }],
@@ -173,8 +173,8 @@ const SKILLS_DATA = [
   },
   {
     name: "DSA & Problem Solving", category: "core", tag: "Fundamentals",
-    description: "250+ LeetCode problems solved across arrays, trees, graphs, and dynamic programming.",
-    projects: [{ name: "All repositories", url: GITHUB_BASE }]
+    description: `${codingStats.problemsSolved} LeetCode problems solved across arrays, trees, graphs, and dynamic programming.`,
+    projects: [{ name: "LeetCode Profile", url: socialLinks.leetcode }]
   },
   {
     name: "Git & GitHub", category: "core", tag: "Tooling",
@@ -183,38 +183,13 @@ const SKILLS_DATA = [
   },
 ];
 
-const PROJECTS = [
-  {
-    id: "crop-care-crew", name: "CROP-CARE-CREW",
-    summary: "AI-enabled smart-farming solution for crop monitoring and management.",
-    tech: "AI, ML, Computer Vision, IoT",
-    link: "https://github.com/MATHANK-074/CROP-CARE-CREW"
-  },
-  {
-    id: "ai-vision-weld", name: "AI Vision Weld",
-    summary: "Vision-based welding quality inspection using AI.",
-    tech: "Computer Vision, Python",
-    link: "https://github.com/MATHANK-074/VisionWeld-AI"
-  },
-  {
-    id: "healthcare-rural", name: "Healthcare for Rural Areas",
-    summary: "Platform delivering basic health services to remote communities.",
-    tech: "Python, Node.js",
-    link: "https://github.com/MATHANK-074/REAL_TIME_HEALTHCARE_ANALYSIS_IN_RURAL_CLINICS"
-  },
-  {
-    id: "ai-task-manager", name: "AI Task Manager",
-    summary: "AI-powered task management system with automated reminders, voice-based task creation, priority classification, and calendar integration.",
-    tech: "Python, React, Node.js, Gmail API, WhatsApp API",
-    link: "https://github.com/MATHANK-074/personal-taslkremainder-whatsapp-calender-gmail-etc"
-  },
-  {
-    id: "ai41-predictive-maintenance", name: "AI41 Predictive Maintenance Knowledge Copilot",
-    summary: "AI-powered predictive maintenance knowledge copilot for industrial diagnostics and equipment insights.",
-    tech: "Python, AI, Machine Learning",
-    link: "https://github.com/MATHANK-074/AI41-PREDITIVE-MAINTENANCE-KNOWLEDGE-COPILOT"
-  },
-];
+const PROJECTS = portfolioProjects.map((p) => ({
+  id: p.id,
+  name: p.subtitle ? `${p.name} (${p.subtitle})` : p.name,
+  summary: p.description,
+  tech: p.technologies.join(", "),
+  link: p.githubUrl || p.liveUrl || p.reportUrl || "",
+}));
 
 const SHELF = PROJECTS;
 
@@ -643,8 +618,7 @@ export default function StoryPage({ onClose, onOpenWindow }) {
                   className="mt-10 max-w-[52ch]"
                 >
                   <p className="text-xl md:text-2xl leading-snug">
-                    I’m MATHANKUMAR, a pre-final year Artificial Intelligence &amp; Data Science student building AI-powered
-                    applications and modern full-stack systems.
+                    I’m MATHANKUMAR, an {developerProfile.role} building intelligent AI systems, mobile apps, and modern full-stack software.
                   </p>
                   <p className="mt-5 text-[var(--sp-slate)]">
                     Start with{" "}
@@ -676,7 +650,7 @@ export default function StoryPage({ onClose, onOpenWindow }) {
                       { h: "Kongu Engineering College", p: "Started B.Tech Artificial Intelligence & Data Science at Kongu Engineering College, building strong foundations in Python, Java, Data Structures, Machine Learning and Web Development." },
                       { h: "AI + Full Stack", p: "Started building practical AI, computer vision and MERN applications — combining TensorFlow, PyTorch, OpenCV, React and Node.js." },
                       { h: "Achievements & Recognition", p: "Won First Prize for CROP CARE CREW / Smart Agric Care Crew, won a hackathon for AI-powered Cybersecurity in Healthcare, and earned the Deep Learning certification by HCL Technologies." },
-                      { h: "Daily practice", p: "Solved 250+ LeetCode problems and continuously practice DSA and problem solving. I’m working toward becoming an AI Engineer who builds practical intelligent systems that solve real-world problems." },
+                      { h: "Daily practice", p: `Solved ${codingStats.problemsSolved} problems on LeetCode, consistently strengthening my understanding of data structures, algorithms and problem-solving techniques. I am passionate about building intelligent systems and reliable software applications that address real-world challenges.` },
                     ].map((a, i) => (
                       <article key={a.h} className={`py-8 ${i === 0 ? "" : "border-t border-[var(--sp-rule)]"} ${i === 0 ? "pt-0" : ""}`}>
                         <h3 className="sp-display text-2xl font-semibold">{a.h}</h3>
@@ -818,15 +792,18 @@ export default function StoryPage({ onClose, onOpenWindow }) {
                 >
                   {PROJECTS.map((p) => {
                     const active = hoverWork === p.id;
+                    const rowClass = "relative block h-[168px] border-t border-[var(--sp-rule)] md:h-[144px]";
+                    const Wrapper = p.link ? "a" : "div";
+                    const linkProps = p.link
+                      ? { href: p.link, target: "_blank", rel: "noopener noreferrer" }
+                      : {};
                     return (
-                      <a
+                      <Wrapper
                         key={p.id}
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...linkProps}
                         onPointerEnter={(e) => e.pointerType === "mouse" && setHoverWork(p.id)}
                         onFocus={() => setHoverWork(p.id)}
-                        className="relative block h-[168px] border-t border-[var(--sp-rule)] md:h-[144px]"
+                        className={rowClass}
                       >
                         {active && (
                           <motion.span
@@ -850,12 +827,14 @@ export default function StoryPage({ onClose, onOpenWindow }) {
                             <span className={`sp-display mt-2 block truncate text-sm transition-colors duration-200 ${active ? "text-white/60" : "text-[var(--sp-slate)]"}`}>{p.tech}</span>
                           </span>
                           <span className="hidden justify-end md:col-span-1 md:flex">
-                            <ArrowUpRight
-                              className={`h-6 w-6 transition-transform duration-300 ${active ? "translate-x-1 -translate-y-1" : ""}`}
-                            />
+                            {p.link && (
+                              <ArrowUpRight
+                                className={`h-6 w-6 transition-transform duration-300 ${active ? "translate-x-1 -translate-y-1" : ""}`}
+                              />
+                            )}
                           </span>
                         </span>
-                      </a>
+                      </Wrapper>
                     );
                   })}
                 </div>

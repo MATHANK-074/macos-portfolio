@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Rnd } from "react-rnd";
 import { motion } from "framer-motion";
-import { X, Minus, Maximize2, Minimize2 } from "lucide-react";
+import { Maximize2, Minimize2 } from "lucide-react";
 
 const NAVBAR_HEIGHT = 28; // macOS top menu bar height (h-7)
 const DOCK_RESERVE = 76;   // Height reserved for dock at bottom of desktop
@@ -17,17 +17,49 @@ const lightStyle = (color, rim, showColor) => ({
     : "inset 0 0.5px 0 rgba(255,255,255,0.15), 0 0 0 0.5px rgba(0,0,0,0.25)",
 });
 
+const CloseGlyph = () => (
+  <svg viewBox="0 0 10 10" className="h-[9.5px] w-[9.5px]" fill="none" aria-hidden="true">
+    <path
+      d="M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5"
+      stroke="#4d0000"
+      strokeWidth="1.85"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const MinimizeGlyph = () => (
+  <svg viewBox="0 0 10 10" className="h-[9.5px] w-[9.5px]" fill="none" aria-hidden="true">
+    <path
+      d="M2.25 5H7.75"
+      stroke="#5a3800"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 const ZoomGlyph = ({ restore }) => (
-  <svg viewBox="0 0 8 8" className="h-[7px] w-[7px]" aria-hidden="true" fill="rgba(0,0,0,0.62)">
+  <svg viewBox="0 0 10 10" className="h-[9.5px] w-[9.5px]" fill="none" aria-hidden="true">
     {restore ? (
       <>
-        <polygon points="1,4.2 4.2,4.2 4.2,1" />
-        <polygon points="7,3.8 3.8,3.8 3.8,7" />
+        <path
+          d="M1.75 4.25H4.25V1.75M8.25 5.75H5.75V8.25"
+          stroke="#0b4614"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </>
     ) : (
       <>
-        <polygon points="1,1 4.6,1 1,4.6" />
-        <polygon points="7,7 3.4,7 7,3.4" />
+        <path
+          d="M2 5V2H5M8 5V8H5"
+          stroke="#0b4614"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </>
     )}
   </svg>
@@ -39,7 +71,7 @@ const MacWindow = ({
   setWindowState,
   activeWindow,
   setActiveWindow,
-  title = "harshitOS",
+  title = "MATHAN OS V3.0",
   initialWidth = 720,
   initialHeight = 480,
   initialX = 240,
@@ -58,7 +90,6 @@ const MacWindow = ({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isMinimizedHidden, setIsMinimizedHidden] = useState(false);
-  const [lightsHover, setLightsHover] = useState(false);
 
   // Helper to compute safe initial floating bounds in pure numbers
   const computeInitialBounds = useCallback(() => {
@@ -290,8 +321,8 @@ const MacWindow = ({
   const windowZIndex = isFullscreen ? 60 : isActive ? 40 : 25;
   const isLocked = isMaximized || isFullscreen || isMobile;
 
-  // Traffic lights show colour on the active window, or when hovered (as on macOS)
-  const showColor = isActive || lightsHover;
+  // Keep traffic lights colored so permanently visible symbols always maintain contrast
+  const showColor = true;
 
   const surfaceStyle = {
     fontFamily: FONT_STACK,
@@ -391,9 +422,9 @@ const MacWindow = ({
         >
           {/* Traffic lights */}
           <div
-            className="z-10 flex items-center gap-2"
-            onMouseEnter={() => setLightsHover(true)}
-            onMouseLeave={() => setLightsHover(false)}
+            className="z-10 flex items-center gap-[1px]"
+            onMouseDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
             onDoubleClick={(e) => e.stopPropagation()}
           >
             <button
@@ -401,14 +432,14 @@ const MacWindow = ({
               onClick={handleClose}
               title="Close"
               aria-label="Close window"
-              className="flex h-3 w-3 cursor-pointer items-center justify-center rounded-full transition-[filter] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#64b0ff]"
-              style={lightStyle("#ff5f57", "rgba(190,40,34,0.9)", showColor)}
+              className="group flex h-6 w-6 max-md:h-9 max-md:w-7 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#64b0ff]"
             >
-              <X
-                className={`h-2 w-2 text-black/60 transition-opacity ${lightsHover ? "opacity-100" : "opacity-0"}`}
-                strokeWidth={3.5}
-                aria-hidden="true"
-              />
+              <span
+                className="flex h-[17px] w-[17px] items-center justify-center rounded-full transition-[filter] group-hover:brightness-105 group-active:brightness-75"
+                style={lightStyle("#ff5f57", "rgba(190,40,34,0.9)", showColor)}
+              >
+                <CloseGlyph />
+              </span>
             </button>
 
             <button
@@ -416,14 +447,14 @@ const MacWindow = ({
               onClick={handleMinimize}
               title="Minimize"
               aria-label="Minimize window"
-              className="flex h-3 w-3 cursor-pointer items-center justify-center rounded-full transition-[filter] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#64b0ff]"
-              style={lightStyle("#febc2e", "rgba(190,130,20,0.9)", showColor)}
+              className="group flex h-6 w-6 max-md:h-9 max-md:w-7 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#64b0ff]"
             >
-              <Minus
-                className={`h-2 w-2 text-black/60 transition-opacity ${lightsHover ? "opacity-100" : "opacity-0"}`}
-                strokeWidth={3.5}
-                aria-hidden="true"
-              />
+              <span
+                className="flex h-[17px] w-[17px] items-center justify-center rounded-full transition-[filter] group-hover:brightness-105 group-active:brightness-75"
+                style={lightStyle("#febc2e", "rgba(190,130,20,0.9)", showColor)}
+              >
+                <MinimizeGlyph />
+              </span>
             </button>
 
             <button
@@ -442,11 +473,13 @@ const MacWindow = ({
                   ? "Restore Window Size"
                   : "Maximize (Option-click for Full Screen)"
               }
-              aria-label={isMaximized || isFullscreen ? "Restore window size" : "Maximize window"}
-              className="flex h-3 w-3 cursor-pointer items-center justify-center rounded-full transition-[filter] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#64b0ff]"
-              style={lightStyle("#28c840", "rgba(20,140,40,0.9)", showColor)}
+              aria-label={isMaximized || isFullscreen ? "Restore window" : "Maximize window"}
+              className="group flex h-6 w-6 max-md:h-9 max-md:w-7 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#64b0ff]"
             >
-              <span className={`flex transition-opacity ${lightsHover ? "opacity-100" : "opacity-0"}`}>
+              <span
+                className="flex h-[17px] w-[17px] items-center justify-center rounded-full transition-[filter] group-hover:brightness-105 group-active:brightness-75"
+                style={lightStyle("#28c840", "rgba(20,140,40,0.9)", showColor)}
+              >
                 <ZoomGlyph restore={isMaximized || isFullscreen} />
               </span>
             </button>

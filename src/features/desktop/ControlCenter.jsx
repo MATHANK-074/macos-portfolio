@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Image, Moon, Volume2, Sparkles, X } from "lucide-react";
 import { portfolio } from "../../data/portfolio.js";
+import { APP_CONFIG } from "../../config/appConfig.js";
 
 const GITHUB_USERNAME = portfolio.links.github.split("/").pop();
 
@@ -14,11 +15,11 @@ export const WALLPAPERS = [
     thumb: "/images/macos-dark-abstract.jpg",
   },
   {
-    id: "stranger-things",
-    name: "Stranger Things",
+    id: "knight-strategy",
+    name: "Think Ahead",
     subtitle: "Dark & Moody",
-    url: "/images/stranger-things-3840x2160-18568.jpg",
-    thumb: "/images/stranger-things-3840x2160-18568.jpg",
+    url: "/images/knight-wallpaper.jpg",
+    thumb: "/images/knight-wallpaper.jpg",
   },
   {
     id: "sonoma-waves",
@@ -62,7 +63,7 @@ const ControlCenter = ({
           setRepoCount(data.public_repos);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -156,11 +157,10 @@ const ControlCenter = ({
                       key={wp.id}
                       type="button"
                       onClick={() => onSelectWallpaper(wp.url)}
-                      className={`group relative rounded-lg overflow-hidden border text-left transition cursor-pointer ${
-                        isSelected
-                          ? "border-blue-500 ring-2 ring-blue-500/50 shadow-md"
-                          : "border-white/10 hover:border-white/30"
-                      }`}
+                      className={`group relative rounded-lg overflow-hidden border text-left transition cursor-pointer ${isSelected
+                        ? "border-blue-500 ring-2 ring-blue-500/50 shadow-md"
+                        : "border-white/10 hover:border-white/30"
+                        }`}
                     >
                       <div className="h-16 w-full relative overflow-hidden bg-black/40">
                         <img
@@ -193,7 +193,7 @@ const ControlCenter = ({
 
             {/* Footer quick actions */}
             <div className="mt-3 flex items-center justify-between text-[11px] text-gray-400 pt-2 border-t border-white/10">
-              <span>MATHAN_OS_V2.o</span>
+              <span>{APP_CONFIG.terminalName}</span>
               <button
                 type="button"
                 onClick={() => {

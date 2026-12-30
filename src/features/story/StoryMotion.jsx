@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { codingStats } from "../../data/codingStats.js";
+import { projects } from "../../data/projects.js";
 import {
   motion, animate, useInView, useMotionTemplate, useMotionValue,
   useReducedMotion, useScroll, useSpring, useTransform, useVelocity,
@@ -137,8 +139,8 @@ function Stat({ to, decimals = 0, suffix = "", label }) {
 
 export function StatStrip({
   stats = [
-    { to: 250, suffix: "+", label: "LeetCode problems solved" },
-    { to: 5, suffix: "", label: "AI & MERN projects" },
+    { to: codingStats.problemsSolvedCount, suffix: "+", label: "LeetCode problems solved" },
+    { to: projects.length, suffix: "", label: "AI, Full Stack & Mobile projects" },
     { to: 4, suffix: "", label: "certifications & awards" },
   ],
 }) {

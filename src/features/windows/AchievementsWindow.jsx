@@ -1,52 +1,6 @@
-import React from "react";
-import { Code2, ShieldCheck, Sprout, Trophy } from "lucide-react";
+import { Award, Code2, ExternalLink, GitBranch, ShieldCheck, Sparkles, Trophy } from "lucide-react";
 import MacWindow from "./MacWindow";
-
-const ACHIEVEMENTS = [
-  {
-    title: "First Prize — CROP CARE CREW",
-    detail: "Project presentation / Smart Agriculture project.",
-    tag: "First Prize",
-    icon: Trophy,
-  },
-  {
-    title: "Hackathon Winner — AI-powered Cybersecurity in Healthcare",
-    detail: "Built an AI-based cybersecurity solution for healthcare.",
-    tag: "Hackathon Winner",
-    icon: ShieldCheck,
-  },
-  {
-    title: "First Prize — Project Presentation",
-    detail: "CROP CARE CREW / Smart Agric Care Crew.",
-    tag: "First Prize",
-    icon: Sprout,
-  },
-  {
-    title: "250+ LeetCode Problems Solved",
-    detail: "DSA and competitive problem-solving practice.",
-    tag: "DSA Practice",
-    icon: Code2,
-  },
-];
-
-const CERTIFICATIONS = [
-  {
-    title: "Deep Learning",
-    issuer: "HCL Technologies",
-  },
-  {
-    title: "Machine Learning for Earth System Science",
-    issuer: "NPTEL",
-  },
-  {
-    title: "User Centric HCI",
-    issuer: "NPTEL",
-  },
-  {
-    title: "Database Management System",
-    issuer: "Infosys Springboard",
-  },
-];
+import { achievements } from "../../data/achievements.js";
 
 const FONT_STACK =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif';
@@ -56,7 +10,16 @@ const TILE_GRADIENTS = [
   "linear-gradient(180deg, #4aa8ff 0%, #0a64e8 100%)",
   "linear-gradient(180deg, #5fe08a 0%, #1fa855 100%)",
   "linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)",
+  "linear-gradient(180deg, #64d2ff 0%, #0284c7 100%)",
 ];
+
+const CATEGORY_ICONS = {
+  "Coding Milestone": Code2,
+  "Project Award": Trophy,
+  "Hackathon Award": ShieldCheck,
+  "Hackathon Milestone": Sparkles,
+  "Developer Recognition": GitBranch,
+};
 
 const IconTile = ({ icon: Icon, gradient, size = 36, iconSize = 18 }) => (
   <div
@@ -88,7 +51,7 @@ const AchievementsWindow = ({
       WindowState={WindowState}
       activeWindow={activeWindow}
       setActiveWindow={setActiveWindow}
-      title="Achievements — MATHANK"
+      title="Achievements — MATHAN"
       initialWidth={740}
       initialHeight={580}
     >
@@ -112,12 +75,11 @@ const AchievementsWindow = ({
                 Achievements
               </h1>
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-white/50">
-                MATHANK · Awards, hackathons, and milestones
+                MATHANKUMAR K · Verified awards, hackathons, and coding milestones
               </p>
             </div>
           </header>
 
-          {/* Section 1: Achievements */}
           <section aria-labelledby="achievements-heading">
             <div className="mb-2.5 flex items-center justify-between px-1">
               <h2
@@ -127,26 +89,61 @@ const AchievementsWindow = ({
                 <Trophy size={14} className="text-amber-400" aria-hidden="true" />
                 Achievements
               </h2>
-              <span className="text-[12px] text-white/40">{ACHIEVEMENTS.length} items</span>
+              <span className="text-[12px] text-white/40">{achievements.length} items</span>
             </div>
 
             <div className="divide-y divide-white/[0.08] overflow-hidden rounded-[16px] bg-white/[0.055] shadow-[inset_0_0.5px_0_rgba(255,255,255,0.08)] ring-1 ring-inset ring-white/[0.09]">
-              {ACHIEVEMENTS.map(({ title, detail, tag, icon }, index) => (
-                <article key={title} className="flex items-start gap-3.5 px-4 py-3.5">
-                  <IconTile icon={icon} gradient={TILE_GRADIENTS[index % TILE_GRADIENTS.length]} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <h3 className="text-[14px] font-semibold leading-snug tracking-[-0.01em] text-white">
-                        {title}
-                      </h3>
-                      <span className="shrink-0 rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[11px] font-medium text-white/70 ring-1 ring-inset ring-white/[0.08]">
-                        {tag}
-                      </span>
+              {achievements.map((item, index) => {
+                const Icon = CATEGORY_ICONS[item.category] || Award;
+                return (
+                  <article key={item.id} className="flex items-start gap-3.5 px-4 py-3.5">
+                    <IconTile
+                      icon={Icon}
+                      gradient={TILE_GRADIENTS[index % TILE_GRADIENTS.length]}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                        <h3 className="text-[14px] font-semibold leading-snug tracking-[-0.01em] text-white">
+                          {item.title}
+                        </h3>
+                        <span className="shrink-0 self-start rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[11px] font-medium text-white/70 ring-1 ring-inset ring-white/[0.08]">
+                          {item.category}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[13px] leading-relaxed text-white/60">
+                        {item.description}
+                      </p>
+                      {(item.date || item.verificationUrl || item.certificateUrl) && (
+                        <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px]">
+                          {item.date && <span className="text-white/45">{item.date}</span>}
+                          {item.verificationUrl && (
+                            <a
+                              href={item.verificationUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-[#64b0ff] hover:text-[#9ccbff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#64b0ff]"
+                            >
+                              Verify profile
+                              <ExternalLink size={11} aria-hidden="true" />
+                            </a>
+                          )}
+                          {item.certificateUrl && (
+                            <a
+                              href={item.certificateUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-[#64b0ff] hover:text-[#9ccbff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#64b0ff]"
+                            >
+                              View certificate
+                              <ExternalLink size={11} aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <p className="mt-1 text-[13px] leading-relaxed text-white/60">{detail}</p>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </section>
         </div>

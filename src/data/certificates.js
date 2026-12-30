@@ -1,0 +1,80 @@
+export const certificateIssuers = [
+  {
+    id: "oracle",
+    name: "Oracle",
+    folderName: "Oracle",
+    brandKey: "oracle",
+    description: "Oracle University Digital Credentials",
+    emptyMessage: "No Oracle digital credentials available.",
+  },
+  {
+    id: "hcl",
+    name: "HCLTech",
+    folderName: "HCL",
+    brandKey: "hcl",
+    description: "HCL Technologies Training Certificates",
+    emptyMessage: "No HCLTech certificates available.",
+  },
+];
+
+export const certificates = [
+  {
+    id: "oracle-java-se-21-developer",
+    title: "Oracle Certified Professional: Java SE 21 Developer",
+    issuerId: "oracle",
+    issuer: "Oracle",
+    programName: "Java SE 21 Developer",
+    classification: "Professional Certification",
+    sourceType: "external-credential",
+    issueDate: "2026-12-21",
+    issueDateLabel: "21 December 2026",
+    expirationDate: null,
+    expirationLabel: "No Expiration (Valid until December 31, 9999)",
+    credentialUrl:
+      "https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=43AD143AD106D6F0FC7F5CCBAD0A35C8CCC2F9ED5E72FF7F454D9BCF2CEC68D8",
+    assetUrl: null,
+    badgeImageUrl: "https://brm-workforce.oracle.com/pdf/certview/images/JSE21OCP.png",
+    skills: [
+      "Java SE 21",
+      "Object-Oriented Programming",
+      "Controlling Program Flow",
+      "Handling Exceptions",
+      "Arrays and Collections",
+      "Streams and Lambda Expressions",
+      "Packaging and Deploying Java Code",
+      "Concurrent Code Execution",
+      "Java I/O API",
+      "Localization",
+    ],
+    description:
+      "Validates comprehensive proficiency in Java Standard Edition 21, modern language features, collections, streams, concurrency, and Java I/O.",
+    previewable: true,
+    downloadable: false,
+    verified: true,
+  },
+  {
+    id: "hcl-ai-llm-deep-learning",
+    title: "AI LLM Deep Learning — Certificate of Completion",
+    issuerId: "hcl",
+    issuer: "HCLTech (HCL Technologies LTD)",
+    programName: "45 hours of training on AI LLM Deep Learning (February'26 – May'26)",
+    classification: "Course Completion",
+    sourceType: "public-asset",
+    mimeType: "application/pdf",
+    issueDate: "2026-08-20",
+    issueDateLabel: "20 August 2026",
+    expirationDate: null,
+    expirationLabel: null,
+    credentialUrl: null,
+    assetUrl: "/certificates/hcl/HCLTech_AI_LLM_Deep_Learning_Certificate.pdf",
+    sizeBytes: 207285,
+    skills: ["Artificial Intelligence", "Large Language Models (LLM)", "Deep Learning"],
+    description:
+      "Successfully completed 45 hours of training on AI LLM Deep Learning conducted by HCLTech in association with Kongu Engineering College during February'26 – May'26.",
+    previewable: true,
+    downloadable: true,
+    verified: false,
+  },
+];
+
+export default certificates;

@@ -125,6 +125,7 @@ const Note = ({ windowName, WindowState, setWindowState, activeWindow, setActive
               <SyntaxHighlighter
                 language="javascript"
                 style={atomOneDark}
+                wrapLongLines={false}
                 customStyle={{
                   background: "transparent",
                   margin: 0,
@@ -132,6 +133,7 @@ const Note = ({ windowName, WindowState, setWindowState, activeWindow, setActive
                   fontSize: "12.5px",
                   lineHeight: "1.65",
                   fontFamily: MONO_STACK,
+                  overflowX: "auto",
                 }}
                 codeTagProps={{ style: { fontFamily: MONO_STACK } }}
                 lineNumberStyle={{ color: "rgba(255,255,255,0.25)", minWidth: "3.25em" }}

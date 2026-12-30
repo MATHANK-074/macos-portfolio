@@ -2,14 +2,16 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import DateTime from "./DateTime";
 import { SlidersHorizontal, Image, Search, Globe2 } from "lucide-react";
+import { APP_CONFIG } from "../../config/appConfig.js";
 
 const FONT_STACK =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif';
 
 const ALL_CLOSED = {
+  finder: false,
   projects: false,
   github: false,
-  spotify: false,
+  "recruiter-hub": false,
   note: false,
   resume: false,
   cli: false,
@@ -17,6 +19,8 @@ const ALL_CLOSED = {
   achievements: false,
   contact: false,
   blog: false,
+  ai: false,
+  calendar: false,
 };
 
 /* Tahoe menu surface: Liquid Glass with a light rim and deep shadow */
@@ -332,7 +336,7 @@ const Navbar = ({
               <img src="/navbar-icons/apple.svg" alt="" className="h-8 w-8" />
             </div>
             <h2 id="about-title" className="mt-3.5 text-[20px] font-semibold tracking-[-0.02em]">
-              MATHAN_OS_V2.o
+              {APP_CONFIG.terminalName}
             </h2>
             <p className="mt-0.5 text-[12px] text-white/45">Developer Portfolio Edition</p>
 
@@ -343,7 +347,7 @@ const Navbar = ({
               </div>
               <div className="flex justify-between gap-4 px-3.5 py-2.5">
                 <dt className="text-white/50">Role</dt>
-                <dd className="text-right text-[#64b0ff]">Aspiring AI Engineer / MERN Developer</dd>
+                <dd className="text-right text-[#64b0ff]">Aspiring AI Engineer &amp; Software Developer</dd>
               </div>
               <div className="flex justify-between gap-4 px-3.5 py-2.5">
                 <dt className="shrink-0 text-white/50">College</dt>

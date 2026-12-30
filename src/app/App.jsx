@@ -8,7 +8,7 @@ import Notification from "../features/desktop/Notification";
 import Spotlight, { Palette } from "../features/desktop/Spotlight";
 import ProjectsWindow from "../features/windows/ProjectsWindow";
 import GitHubWindow from "../features/windows/GitHubWindow";
-import MusicWindow from "../features/windows/MusicWindow";
+import RecruiterHubWindow from "../features/windows/RecruiterHubWindow";
 import Note from "../features/windows/Note";
 import Resume from "../features/windows/Resume";
 import Cli from "../features/windows/Cli";
@@ -18,11 +18,15 @@ import ContactWindow from "../features/windows/ContactWindow";
 import BlogWindow from "../features/windows/BlogWindow";
 import AiChatWindow from "../features/windows/AiChatWindow";
 import CalendarWindow from "../features/windows/CalendarWindow";
+import FinderWindow from "../features/finder/FinderWindow";
+import GuidedTour from "../features/onboarding/GuidedTour";
+import { FINDER_NODES } from "../data/finderFileSystem";
+import { APP_CONFIG } from "../config/appConfig";
 import DesktopIcons from "../features/desktop/DesktopIcons";
 import StoryPage from "../features/story/StoryPage";
 import BootScreen from "../features/desktop/BootScreen";
 import { AnimatePresence, motion } from "framer-motion";
-import { AppWindow, ExternalLink } from "lucide-react";
+import { AppWindow, ExternalLink, FolderOpen, FileText } from "lucide-react";
 
 const DEFAULT_WALLPAPER = "/images/macos-dark-abstract.jpg";
 
@@ -45,10 +49,10 @@ const App = () => {
 
   // All windows start closed — clean desktop after boot animation
   const [WindowState, setWindowState] = useState({
+    finder: false,
     projects: false,
     github: false,
-    music: false,
-    spotify: false,
+    "recruiter-hub": false,
     note: false,
     resume: false,
     cli: false,
@@ -93,10 +97,9 @@ const App = () => {
   };
 
   const handleOpenWindow = (name) => {
-    const target = name === "spotify" ? "music" : name;
-    setWindowState((prev) => ({ ...prev, [target]: true, [name]: true }));
-    setActiveWindow(target);
-    window.dispatchEvent(new CustomEvent("portfolio:restore-window", { detail: target }));
+    setWindowState((prev) => ({ ...prev, [name]: true }));
+    setActiveWindow(name);
+    window.dispatchEvent(new CustomEvent("portfolio:restore-window", { detail: name }));
   };
 
   const handleOpenProjects = () => handleOpenWindow("projects");
@@ -105,6 +108,33 @@ const App = () => {
   // Spotlight search items (Applications & Commands)
   const spotlightItems = useMemo(
     () => [
+      {
+        id: "app-finder",
+        title: "Finder",
+        subtitle: "Browse portfolio projects, resume, and documents",
+        group: "Applications",
+        keywords: "finder files file explorer documents portfolio files browse",
+        icon: FolderOpen,
+        action: () => handleOpenWindow("finder"),
+      },
+      {
+        id: "file-resume-pdf",
+        title: FINDER_NODES["resume-current"]?.name || "Resume.pdf",
+        subtitle: "Finder · Documents",
+        group: "Applications",
+        keywords: "resume cv pdf document finder",
+        icon: FileText,
+        action: () => {
+          handleOpenWindow("finder");
+          setTimeout(() => {
+            window.dispatchEvent(
+              new CustomEvent("portfolio:open-finder", {
+                detail: { folderId: "documents", itemId: "resume-current" },
+              })
+            );
+          }, 0);
+        },
+      },
       {
         id: "app-ai",
         title: "Ask MATHAN AI",
@@ -160,13 +190,13 @@ const App = () => {
         action: () => handleOpenWindow("note"),
       },
       {
-        id: "app-music",
-        title: "Vision Music",
-        subtitle: "Vision Music player with offline tracks & artists",
+        id: "app-recruiter-hub",
+        title: "Recruiter Hub",
+        subtitle: "Candidate overview, CGPA 7.57/10, projects & resume actions",
         group: "Applications",
-        keywords: "vision music music player songs audio playlist billie eilish seedhe maut ed sheeran lovely raat ki rani",
-        image: "/doc-icons/apple-music-app.svg",
-        action: () => handleOpenWindow("music"),
+        keywords: "recruiter hub recruiter hire me candidate profile professional profile internship career",
+        image: "/icons/recruiter-hub.png",
+        action: () => handleOpenWindow("recruiter-hub"),
       },
       {
         id: "app-github",
@@ -249,10 +279,10 @@ const App = () => {
         icon: AppWindow,
         action: () => {
           setWindowState({
+            finder: false,
             projects: false,
             github: false,
-            music: false,
-            spotify: false,
+            "recruiter-hub": false,
             note: false,
             resume: false,
             cli: false,
@@ -260,6 +290,8 @@ const App = () => {
             achievements: false,
             contact: false,
             blog: false,
+            ai: false,
+            calendar: false,
           });
           setStoryOpen(false);
         },
@@ -293,6 +325,16 @@ const App = () => {
         external: true,
       },
       {
+        id: "cmd-start-tour",
+        title: "Start Tour",
+        subtitle: `Interactive 3-step walkthrough of ${APP_CONFIG.fullName}`,
+        group: "Commands",
+        keywords: "tour onboarding guide walkthrough help restart",
+        icon: AppWindow,
+        action: () =>
+          window.dispatchEvent(new CustomEvent("portfolio:start-tour")),
+      },
+      {
         id: "cmd-leetcode",
         title: "Open LeetCode",
         subtitle: "leetcode.com/u/vision0808",
@@ -319,142 +361,161 @@ const App = () => {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="w-full h-[100dvh] md:h-screen relative bg-zinc-950 overflow-hidden select-none font-[-apple-system,BlinkMacSystemFont,sans-serif]"
       >
-      {/* Background Wallpaper */}
-      <Wallpaper currentWallpaper={currentWallpaper} />
+        {/* Background Wallpaper */}
+        <Wallpaper currentWallpaper={currentWallpaper} />
 
-      {/* Desktop Widgets: Exact macOS Sonoma Analog Clock & Calendar */}
-      <DesktopWidgets
-        isAnyWindowOpen={isAnyWindowOpen}
-        onOpenCalendar={() => handleOpenWindow("calendar")}
-      />
+        {/* Desktop Widgets: Exact macOS Sonoma Analog Clock & Calendar */}
+        <DesktopWidgets
+          isAnyWindowOpen={isAnyWindowOpen}
+          onOpenCalendar={() => handleOpenWindow("calendar")}
+        />
 
-      {/* Desktop Icons (including storyfolder) */}
-      <DesktopIcons
-        WindowState={WindowState}
-        setWindowState={setWindowState}
-        setActiveWindow={setActiveWindow}
-        onOpenStory={() => setStoryOpen(true)}
-      />
+        {/* Desktop Icons (including storyfolder) */}
+        <DesktopIcons
+          WindowState={WindowState}
+          setWindowState={setWindowState}
+          setActiveWindow={setActiveWindow}
+          onOpenStory={() => setStoryOpen(true)}
+        />
 
-      {/* Top macOS Menu Bar */}
-      <Navbar
-        WindowState={WindowState}
-        setWindowState={setWindowState}
-        setActiveWindow={setActiveWindow}
-        controlCenterOpen={controlCenterOpen}
-        setControlCenterOpen={setControlCenterOpen}
-        setSpotlightOpen={setSpotlightOpen}
-      />
+        {/* Top macOS Menu Bar */}
+        <Navbar
+          WindowState={WindowState}
+          setWindowState={setWindowState}
+          setActiveWindow={setActiveWindow}
+          controlCenterOpen={controlCenterOpen}
+          setControlCenterOpen={setControlCenterOpen}
+          setSpotlightOpen={setSpotlightOpen}
+        />
 
-      {/* Control Center & Wallpaper Switcher Panel */}
-      <ControlCenter
-        isOpen={controlCenterOpen}
-        onClose={() => setControlCenterOpen(false)}
-        currentWallpaper={currentWallpaper}
-        onSelectWallpaper={handleSelectWallpaper}
-        onOpenProjects={handleOpenProjects}
-        onOpenCli={handleOpenCli}
-      />
+        {/* Control Center & Wallpaper Switcher Panel */}
+        <ControlCenter
+          isOpen={controlCenterOpen}
+          onClose={() => setControlCenterOpen(false)}
+          currentWallpaper={currentWallpaper}
+          onSelectWallpaper={handleSelectWallpaper}
+          onOpenProjects={handleOpenProjects}
+          onOpenCli={handleOpenCli}
+        />
 
-      {/* macOS Spotlight Search Modal */}
-      <Spotlight
-        open={spotlightOpen}
-        setOpen={setSpotlightOpen}
-        items={spotlightItems}
-      />
+        {/* macOS Spotlight Search Modal */}
+        <Spotlight
+          open={spotlightOpen}
+          setOpen={setSpotlightOpen}
+          items={spotlightItems}
+        />
 
-      {/* Entry Notification Banner */}
-      <Notification onOpenProjects={handleOpenProjects} />
+        {/* Entry Notification Banner */}
+        <Notification onOpenProjects={handleOpenProjects} />
 
-      {/* Floating macOS Windows */}
-      <AnimatePresence>
-      {WindowState.projects && (
-        <ProjectsWindow
-          windowName="projects"
+        {/* Floating macOS Windows */}
+        <AnimatePresence>
+          {WindowState.projects && (
+            <ProjectsWindow
+              windowName="projects"
+              WindowState={WindowState}
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+            />
+          )}
+
+          {WindowState.github && (
+            <GitHubWindow
+              windowName="github"
+              WindowState={WindowState}
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+            />
+          )}
+
+          {WindowState.note && (
+            <Note
+              windowName="note"
+              WindowState={WindowState}
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+            />
+          )}
+
+          {WindowState.resume && (
+            <Resume
+              windowName="resume"
+              WindowState={WindowState}
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+            />
+          )}
+
+          {WindowState["recruiter-hub"] && (
+            <RecruiterHubWindow
+              windowName="recruiter-hub"
+              WindowState={WindowState}
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+            />
+          )}
+
+          {WindowState.cli && (
+            <Cli
+              windowName="cli"
+              WindowState={WindowState}
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+              onOpenStory={() => setStoryOpen(true)}
+              onOpenSettings={() => setControlCenterOpen(true)}
+            />
+          )}
+
+          {WindowState.stats && <GitHubStatsWindow windowName="stats" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+          {WindowState.achievements && <AchievementsWindow windowName="achievements" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+          {WindowState.contact && <ContactWindow windowName="contact" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+          {WindowState.blog && <BlogWindow windowName="blog" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+          {WindowState.ai && <AiChatWindow windowName="ai" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+          {WindowState.calendar && <CalendarWindow windowName="calendar" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+          {WindowState.finder && (
+            <FinderWindow
+              setWindowState={setWindowState}
+              activeWindow={activeWindow}
+              setActiveWindow={setActiveWindow}
+              onOpenApp={(appId) => {
+                if (appId === "story") {
+                  setStoryOpen(true);
+                } else {
+                  handleOpenWindow(appId);
+                }
+              }}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Dedicated Immersive Story Page (Hero, About, Skills & VerifAi Path Animation) */}
+        <AnimatePresence>
+          {storyOpen && (
+            <StoryPage
+              onClose={() => setStoryOpen(false)}
+              onOpenWindow={handleOpenWindow}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Bottom macOS Dock */}
+        <Dock
           WindowState={WindowState}
           setWindowState={setWindowState}
           activeWindow={activeWindow}
           setActiveWindow={setActiveWindow}
+          onOpenStory={() => setStoryOpen(true)}
+          isStoryOpen={storyOpen}
         />
-      )}
 
-      {WindowState.github && (
-        <GitHubWindow
-          windowName="github"
-          WindowState={WindowState}
-          setWindowState={setWindowState}
-          activeWindow={activeWindow}
-          setActiveWindow={setActiveWindow}
-        />
-      )}
-
-      {WindowState.note && (
-        <Note
-          windowName="note"
-          WindowState={WindowState}
-          setWindowState={setWindowState}
-          activeWindow={activeWindow}
-          setActiveWindow={setActiveWindow}
-        />
-      )}
-
-      {WindowState.resume && (
-        <Resume
-          windowName="resume"
-          WindowState={WindowState}
-          setWindowState={setWindowState}
-          activeWindow={activeWindow}
-          setActiveWindow={setActiveWindow}
-        />
-      )}
-
-      {(WindowState.music || WindowState.spotify) && (
-        <MusicWindow
-          windowName="music"
-          WindowState={WindowState}
-          setWindowState={setWindowState}
-          activeWindow={activeWindow}
-          setActiveWindow={setActiveWindow}
-        />
-      )}
-
-      {WindowState.cli && (
-        <Cli
-          windowName="cli"
-          WindowState={WindowState}
-          setWindowState={setWindowState}
-          activeWindow={activeWindow}
-          setActiveWindow={setActiveWindow}
-        />
-      )}
-
-      {WindowState.stats && <GitHubStatsWindow windowName="stats" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
-      {WindowState.achievements && <AchievementsWindow windowName="achievements" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
-      {WindowState.contact && <ContactWindow windowName="contact" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
-      {WindowState.blog && <BlogWindow windowName="blog" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
-      {WindowState.ai && <AiChatWindow windowName="ai" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
-      {WindowState.calendar && <CalendarWindow windowName="calendar" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
-      </AnimatePresence>
-
-      {/* Dedicated Immersive Story Page (Hero, About, Skills & VerifAi Path Animation) */}
-      <AnimatePresence>
-        {storyOpen && (
-          <StoryPage
-            onClose={() => setStoryOpen(false)}
-            onOpenWindow={handleOpenWindow}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Bottom macOS Dock */}
-      <Dock
-        WindowState={WindowState}
-        setWindowState={setWindowState}
-        activeWindow={activeWindow}
-        setActiveWindow={setActiveWindow}
-        onOpenStory={() => setStoryOpen(true)}
-        isStoryOpen={storyOpen}
-      />
+        {/* First-Time Visitor Guided Tour */}
+        <GuidedTour booting={booting} />
       </motion.div>
     </>
   );
